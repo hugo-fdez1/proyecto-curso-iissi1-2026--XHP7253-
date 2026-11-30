@@ -525,9 +525,36 @@ Para ver quien tiene mejores atacantes.
 - Un usuario intenta consultar en qué puesto está un equipo en cuanto a goles y un apartado del sistema se lo muestra.
 - El sistema mostrará los 3 equipos más goleadores subrayados.
 
+**R.F.14.Consulta del valor total de la plantilla de cada equipo** <br>
+Como usuario,<br>
+Quiero poder consultar el valor total de la plantilla de cada equipo,<br>
+Para evaluar qué rivales tienen las plantillas más caras y competitivas.
 
-**R.F.14.   
+**Prueba de aceptación**
 
+- Un usuario intenta ver en la clasificación en valor del equipo de cada participante y el sistema lo muestra.
+- El sistema mostrará únicamente los equipos cuyo valor total supere un umbral mínimo (1.000.000).
+
+**R.F.15. Consulta de los jugadores más baratos disponibles por posición** <br>
+Como usuario,<br>
+Quiero saber cuál son los jugadores más baratos de cada posición que estén disponibles<br>
+Para decidir si comprarlo sabiendo su rendimiento y así poder sacar beneficios a mi equipo.
+
+**Prueba de aceptación**
+
+- Un usuario prueba a ver a los jugadores disponibles por posicion y el sistema le muestra una lista.
+- El sistema mostrará los jugadores cuyo valor es menor que 1.500.000 euros.
+
+**R.F.16. Consulta del número de jugadores lesionados o sancionados por equipo**<br>
+Como usuario,<br>
+Quiero ver cuántos jugadores hay lesionados o sancionados en cada equipo <br>
+Para evaluar qué equipos tienen más bajas y aprovechar para fichar jugadores libres de sus mismas posiciones.
+
+**Prueba de aceptación**
+
+- Un usuario accede a la clasificación o al apartado de estado de equipos de su liga y el sistema le muestra el número de bajas (lesionados o sancionados) de cada participante.
+
+- El sistema mostrará únicamente aquellos equipos que tengan más de 1 jugador lesionado o sancionado.
 
 
 #### 4.1.1. Requisitos de información

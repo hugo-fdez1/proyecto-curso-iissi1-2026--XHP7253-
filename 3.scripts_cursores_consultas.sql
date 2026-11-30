@@ -29,3 +29,39 @@ where t.cantidad = (
     where t1.equipoId=e.id
 )
 ;
+
+
+--R.F.14--
+select usuarios.nombre, SUM(jugadores.valor) as valorTotal
+from jugadores
+join equipoJugador on jugadores.id = equipoJugador.jugadorId
+join equipos on equipoJugador.equipoId = equipos.id
+join participantes on equipos.participanteId = participantes.id
+join usuarios on participantes.usuarioId = usuarios.id
+join ligas on equipos.ligaId = ligas.id
+where ligas.id = 1
+group by usuarios.id,usuarios.nombre
+having valorTotal >= 1000000
+order by valorTotal Desc;
+
+
+--R.F.15--
+select jugadores.nombre, jugadores.valor, jugadores.posicion, AVG(puntuaciones.puntos) as mediaPuntos
+from jugadores
+join puntuaciones on jugadores.id = puntuaciones.jugadorId
+where jugadores.estadoFisico = 'DISPONIBLE' and jugadores.valor < 1500000
+group by jugadores.id, jugadores.nombre
+order by jugadores.posicion, jugadores.valor asc
+
+
+--R.F.16--
+select usuarios.nombre, equipos.id, COUNT(jugadores.id) as contador
+from jugadores
+join equipoJugador on jugadores.id = equipoJugador.jugadorId
+join equipos on equipoJugador.equipoId = equipos.id
+join participantes on equipos.participanteId = participantes.id
+join usuarios on participantes.usuarioId = usuarios.id
+join ligas on equipos.ligaId = ligas.id
+where ligas.id = 1 and (jugadores.estadoFisico = 'SANCIONADO' or jugadores.estadoFisico = 'LESIONADO')
+group by usuarios.id, usuarios.nombre, equipos.id
+having contador >= 1;
