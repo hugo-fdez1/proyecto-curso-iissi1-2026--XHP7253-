@@ -97,6 +97,29 @@ begin
 end //
 delimiter ;
 
+-- R.N.06. Un partido por jornada
+delimiter //
+create or replace trigger unPartidoPorJornada
+before insert on partidos
+for each row
+begin
+    declare n int;
+
+    select count(partidos.id) into n
+    from partidos
+    where partidos.jornadaId = new.jornadaId
+      and (partidos.equipo1Id = new.equipo1Id
+           or partidos.equipo2Id = new.equipo1Id
+           or partidos.equipo1Id = new.equipo2Id
+           or partidos.equipo2Id = new.equipo2Id);
+
+    if (n >= 1) then
+        signal sqlstate '45006' set message_text =
+        'Un equipo de una liga no puede jugar más de un partido por jornada.';
+    end if;
+end //
+delimiter ;
+
 -- R.N.07. Modificación de partido finalizado
 delimiter //
 create or replace trigger modPartidoFin
