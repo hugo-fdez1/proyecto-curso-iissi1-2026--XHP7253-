@@ -556,6 +556,27 @@ Para evaluar qué equipos tienen más bajas y aprovechar para fichar jugadores l
 
 - El sistema mostrará únicamente aquellos equipos que tengan más de 1 jugador lesionado o sancionado.
 
+**R.F.17. Consulta del gasto total en transacciones aceptadas por participante**<br>
+Como usuario,<br>
+Quiero poder consultar el dinero total invertido y el número de fichajes completados por cada participante,<br>
+Para analizar qué rivales han realizado mayor inversión en el mercado.
+
+**Prueba de aceptación**
+
+- Un usuario accede al apartado de estadísticas económicas y el sistema muestra el nombre de cada participante, el total de operaciones aceptadas y el importe total gastado, ordenados de mayor a menor gasto.
+- El sistema muestra únicamente aquellos participantes cuya inversión total en transacciones aceptadas supere los 5.000.000 euros.
+
+
+**R.F.18. Consulta de los jugadores más asistentes en partidos finalizados**<br>
+Como usuario,<br>
+Quiero poder consultar los jugadores que más asistencias han dado en los partidos ya finalizados,<br>
+Para identificar qué futbolistas generan más ocasiones de gol.
+
+**Prueba de aceptación**
+
+- Un usuario consulta las estadísticas de asistencias y el sistema muestra el nombre, posición y total de asistencias de cada jugador ordenados de mayor a menor.
+- El sistema muestra únicamente aquellos jugadores que acumulen al menos 3 asistencias en partidos finalizados.
+
 
 #### 4.1.1. Requisitos de información
 
