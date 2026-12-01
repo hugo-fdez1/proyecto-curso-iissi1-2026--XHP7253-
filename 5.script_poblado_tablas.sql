@@ -2,7 +2,6 @@ insert into equipos(participanteId, ligaId) values
     (1, 1),
     (2, 1);
 
--- 1. Jugadores (25 jugadores: 22 repartidos en los 2 equipos + 3 libres para transacciones)
 insert into jugadores(nombre, valor, posicion, estadoFisico, foto) values
 
     ('Jugador 1', 1200000, 'POR', 'DISPONIBLE', null),
