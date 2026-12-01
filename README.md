@@ -694,7 +694,7 @@ Esta entidad Puntuación se asocia de la siguiente forma:
 
 ##### R.N.01. Compraventa limitada
 
-No se puede completar la compra de un jugador por un precio menor al 50% del valor del jugador ni se puede vender por un precio mayor al 50%.
+No se puede completar la compra de un jugador por un precio menor al 50% del valor del jugador ni se puede vender por un precio mayor al 150%.
 
 ##### R.N.02. Compra según el valor del equipo
 
