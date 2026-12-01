@@ -2,14 +2,7 @@ insert into equipos(participanteId, ligaId) values
     -- Liga 1
     (1,1),
     (2,1),
-    (3,1),
-    (4,1),
-    (5,1),
 
-    -- Liga 2
-    (1,2),
-    (3,2),
-    (5,2);
 
 insert into jugadores(nombre, valor, posicion, estadoFisico, foto) values
     ('Jugador 1', 1200000, 'POR', 'DISPONIBLE', null),
@@ -79,7 +72,3 @@ insert into jornadas(ligaId, numero, fechaInicio, fechaFin) values
     (1, 1, '2026-09-04', '2026-09-07'),
     (1, 2, '2026-09-04', '2026-09-07'),
     (1, 3, '2026-09-04', '2026-09-07'),
-
-    -- Jornadas de la Liga 2 (otra fecha distinta, igual entre ellas)
-    (2, 1, '2026-10-02', '2026-10-05'),
-    (2, 2, '2026-10-02', '2026-10-05');
