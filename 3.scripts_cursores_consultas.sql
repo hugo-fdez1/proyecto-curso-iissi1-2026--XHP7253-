@@ -66,7 +66,6 @@ join usuarios on participantes.usuarioId = usuarios.id
 join ligas on equipos.ligaId = ligas.id
 where ligas.id = 1
 group by usuarios.id,usuarios.nombre
-having valorTotal >= 1000000
 order by valorTotal Desc;
 
 
