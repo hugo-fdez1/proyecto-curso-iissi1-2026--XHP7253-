@@ -24,8 +24,7 @@ join equipos e on t.equipoId=e.id
 join jugadores j on j.id = t.jugadorId
 join participantes p on e.participanteId=p.id
 join usuarios u on u.id = p.usuarioId
-where t.cantidad = (
-    select Max(t1.cantidad) from transacciones t1
-    where t1.equipoId=e.id
-)
+where t.cantidad = calcular_transaccion_mas_cara(e.eId)
 ;
+
+
