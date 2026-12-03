@@ -747,7 +747,7 @@ No se puede modificar un partido una vez haya finalizado.
 
 - con restricciones.
 
-<img width="6251" height="4430" alt="Liga Fantasy_2026-12-03_10-40-04" src="https://github.com/user-attachments/assets/6a0b4567-8fa6-4079-a0df-bae9a1541911" />
+<img width="6251" height="4430" alt="Liga Fantasy_2026-12-03_10-46-47" src="https://github.com/user-attachments/assets/3763a1c6-872f-4ad7-9d63-729554d6e5cb" />
 
 
 ### 5.2. Escenarios de prueba
