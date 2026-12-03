@@ -628,7 +628,7 @@ Esta entidad Equipo se asocia de la siguiente forma:
 - Varios Equipo pertence a un solo participante.
 - Uno o varios Equipos pertenecen a una sola liga.
 - Un Equipo puede poseer entre 0 y muchos Jugadores.
-- Un Equipo enfrenta a otro equipo.
+- Dos o más equipos juegan varios partidos.
 
 ##### R.I.04. Información del jugador
 
@@ -677,7 +677,7 @@ quiero poder almacenar la siguiente información sobre el Partido:
 para conocer el calendario de enfrentamientos, realizar el seguimiento del estado de cada partido en tiempo real y calcular automáticamente los puntos obtenidos por el equipo en dicha jornada.
 
 Esta entidad Partido se asocia de la siguiente forma:
-- Nace de la relación de Equipo con sí mismo, donde un Equipo enfrenta a otro Equipo.
+- Muchos partidos son jugados por 2 o más equipos.
 - Uno o varios Partidos alinea a 22 Jugadores.
 - Uno o varios Partidos componen a una Jornada.
 
