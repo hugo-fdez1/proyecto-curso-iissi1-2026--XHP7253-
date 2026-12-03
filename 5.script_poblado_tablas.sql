@@ -1,3 +1,25 @@
+INSERT INTO usuarios (correo, nombre, contraseña) VALUES
+    ('hugo.fernandez@fantasy.es', 'Hugo Fernández', 'PassHugo2026'),
+    ('miguel.sanchez@fantasy.es', 'Miguel Ángel Sánchez', 'PassMiguel26'),
+    ('kevin.villaran@fantasy.es', 'Kevin Villarán', 'AdminKevin26'),
+    ('admin.liga@fantasy.es', 'Carlos Administrador', 'AdminLiga2026');
+
+INSERT INTO administradores (usuarioId) VALUES
+    (3),
+    (4);
+
+INSERT INTO participantes (usuarioId, presupuesto) VALUES
+    (1, 194500000.00),
+    (2, 197700000.00);
+
+INSERT INTO ligas (participanteId, nombre, codigo) VALUES
+    (1, 'Liga Fantasy IISSI1', 'LIGA26A1');
+
+INSERT INTO participanteLiga (participanteId, ligaId) VALUES
+    (1, 1),
+    (2, 1);
+
+
 insert into equipos(participanteId, ligaId) values
     (1, 1),
     (2, 1);
@@ -64,3 +86,54 @@ insert into jornadas(ligaId, numero, fechaInicio, fechaFin) values
     (1, 1, '2026-09-04', '2026-09-08'),
     (1, 2, '2026-09-11', '2026-09-14'),
     (1, 3, '2026-09-19', '2026-09-22');
+
+
+
+INSERT INTO transacciones (equipoId, jugadorId, cantidad, fechaHora, estado) VALUES
+    (1, 25, 5500000.00, '2026-09-01 18:15:00', 'ACEPTADA'),
+    (1, 23, 1100000.00, '2026-09-03 12:30:00', 'PENDIENTE'),
+    (2, 24, 2300000.00, '2026-09-01 19:00:00', 'ACEPTADA'),
+    (2, 25, 5200000.00, '2026-09-01 18:10:00', 'RECHAZADA'),
+    (2, 23, 1250000.00, '2026-09-03 14:00:00', 'PENDIENTE');
+
+INSERT INTO partidos (jornadaId, equipo1Id, equipo2Id, fechaHora, estado) VALUES
+    (1, 1, 2, '2026-09-05 21:00:00', 'FINALIZADO'),
+    (2, 2, 1, '2026-09-12 18:30:00', 'FINALIZADO'),
+    (3, 1, 2, '2026-09-20 20:00:00', 'PENDIENTE');
+
+INSERT INTO puntuaciones (partidoId, jugadorId, puntos, goles, asistencias) VALUES
+    -- Partido 1 (Jornada 1 - FINALIZADO)
+    (1, 1, 6, 0, 0),
+    (1, 2, 5, 0, 1),
+    (1, 3, 7, 1, 0),
+    (1, 5, 4, 0, 0),
+    (1, 6, 8, 0, 1),
+    (1, 8, 12, 1, 2),
+    (1, 10, 16, 3, 1),
+    (1, 11, 10, 2, 0),
+    (1, 12, 3, 0, 0),
+    (1, 13, 6, 0, 0),
+    (1, 15, 5, 0, 0),
+    (1, 16, 7, 0, 1),
+    (1, 17, 11, 1, 2),
+    (1, 19, 9, 1, 1),
+    (1, 20, 6, 0, 1),
+    (1, 21, 14, 2, 0),
+
+    -- Partido 2 (Jornada 2 - FINALIZADO)
+    (2, 1, 8, 0, 0),
+    (2, 2, 6, 0, 0),
+    (2, 3, 5, 0, 1),
+    (2, 5, 7, 1, 0),
+    (2, 6, 9, 0, 1),
+    (2, 8, 13, 1, 2),
+    (2, 10, 15, 2, 2),
+    (2, 11, 9, 1, 1),
+    (2, 12, 5, 0, 0),
+    (2, 13, 6, 0, 0),
+    (2, 15, 4, 0, 0),
+    (2, 16, 8, 0, 0),
+    (2, 17, 10, 0, 2),
+    (2, 19, 12, 1, 2),
+    (2, 20, 5, 0, 0),
+    (2, 21, 15, 2, 1);
