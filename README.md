@@ -747,12 +747,12 @@ No se puede modificar un partido una vez haya finalizado.
 
 - con restricciones.
 
-<img style="display: block;-webkit-user-select: none;margin: auto;cursor: zoom-in;background-color: hsl(0, 0%, 90%);transition: background-color 300ms;" src="https://raw.githubusercontent.com/hugo-fdez1/proyecto-curso-iissi1-2026--XHP7253-/refs/heads/main/Liga%20Fantasy.png" width="921" height="695">
+<img width="6251" height="4430" alt="Liga Fantasy_2026-12-03_10-40-04" src="https://github.com/user-attachments/assets/6a0b4567-8fa6-4079-a0df-bae9a1541911" />
 
 
 ### 5.2. Escenarios de prueba
 
-<img style="display: block;-webkit-user-select: none;margin: auto;cursor: zoom-in;background-color: hsl(0, 0%, 90%);transition: background-color 300ms;" src="https://raw.githubusercontent.com/hugo-fdez1/proyecto-curso-iissi1-2026--XHP7253-/refs/heads/main/5.2%20escenario%20de%20prueba_2026-11-04_20-40-41.png" width="981" height="307">
+<img width="14400" height="4509" alt="5 2 escenario de prueba_2026-12-03_10-40-50" src="https://github.com/user-attachments/assets/8edb1495-9cca-43b3-a40d-1b87a673f134" />
 
 
 ## 6. Matrices de trazabilidad
@@ -780,6 +780,13 @@ No se puede modificar un partido una vez haya finalizado.
 | **RF-09** | | X | X | | X | X | X | X | | | X | | | X | X | X | X | | | | | | | | |
 | **RF-10** | | X | X | | | X | X | X | | | | | | X | | X | X | | | | | | | | |
 | **RF-11** | | X | X | | X | X | | | | | X | X | | | | | | | | | | | | | |
+| **RF-12** | | X | X | | X | X | | X | | | X | | | | | X | X | | | | | | | | |
+| **RF-13** | | X | X | | X | X | | X | | | X | | | | | X | X | | | | | | | | |
+| **RF-14** | | X | X | | X | X | | | | | X | | | | | | | | | | | | | | |
+| **RF-15** | | X | X | | | X | | | | | X | | | | | | | | | | | | | | |
+| **RF-16** | | X | X | | X | X | | | | | X | | | | | | | | | | | | | | |
+| **RF-17** | | X | X | | X | X | | | | | | X | | | | | | | | | | | | | |
+| **RF-18** | | X | X | | | X | | X | | | | | | | | X | X | | | | | | | | |
 | **RN-01** | | | | | X | X | | | | | | X | | | | | | | X | | | | | | |
 | **RN-02** | | | | | X | X | | | | | | X | | | | | | | | X | | | | | |
 | **RN-03** | | | X | X | | | | | X | | | | | | | | | | | | X | | | | |
@@ -809,30 +816,8 @@ Transaccion(!id, @equipoId, @jugadorId, cantidad, fechaHora, estado)
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC..
+Para transformar la generalización de usuario, administrador y participante hemos creado una relación para cada clase de la jerarquía. Hemos decidido hacerlo de esta manera ya que era la más adecuada para nuestro caso. Una relación para cada subclase de la relación nos habría obligado a poner los datos de usuario, tanto en la subclase participante como en la subclase administrador, lo que veíamos innecesario. La otra opción era una relación para toda la jerarquía, pero la descartamos por la alta probabilidad de tener valores null, por ejemplo en el atributo "presupuesto", ya que el administrador no tiene ese atributo, además, nos parecía menos claro a la hora de hacer los scripts sql. 
 
-
-### 8. Matriz de trazabilidad MC/SQL (opcional):
-
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
 ## Referencias
