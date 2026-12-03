@@ -1,8 +1,8 @@
 INSERT INTO usuarios (correo, nombre, contraseña) VALUES
-    ('hugo.fernandez@fantasy.es', 'Hugo Fernández', 'PassHugo2026'),
+    ('hugo.pelirrojo@fantasy.es', 'Hugo Fernández', 'Pelirrojo69'),
     ('miguel.sanchez@fantasy.es', 'Miguel Ángel Sánchez', 'PassMiguel26'),
-    ('kevin.villaran@fantasy.es', 'Kevin Villarán', 'AdminKevin26'),
-    ('admin.liga@fantasy.es', 'Carlos Administrador', 'AdminLiga2026');
+    ('qbinvilcor@fantasy.es', 'Kevin Villarán', 'Kevinbetico67'),
+    ('carlostafur.admin@fantasy.es', 'Carlos Administrador', 'AdminLiga2026');
 
 INSERT INTO administradores (usuarioId) VALUES
     (3),
