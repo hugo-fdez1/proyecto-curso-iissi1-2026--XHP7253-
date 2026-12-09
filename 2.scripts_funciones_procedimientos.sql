@@ -23,3 +23,41 @@ begin
     return valor_máximo;
 end //
 delimiter ;
+
+--R.F.16--
+delimiter //
+create or replace Function calcular_bajas_equipo(id_equipo INT)
+returns INT
+begin
+return (
+    select COUNT(distinct jugadores.id) as calcular_bajas_equipo
+    from jugadores
+    join equipoJugador on equipoJugador.jugadorId=jugadores.id
+    where equipoJugador.equipoId = id_equipo and (jugadores.estadoFisico='LESIONADO' or jugadores.estadoFisico='SANCIONADO')
+);
+end //
+delimiter ;
+
+--PROCEDIMIENTOS--
+
+--Procedimiento para poner todas las puntuaciones asociadas a jugadores y equipos a cero en una liga--
+delimiter //
+create or replace procedure anular_puntuaciones(id_liga int)
+begin 
+    declare exit handler for sqlexception
+    begin
+        rollback;
+        signal sqlstate '45000' set message_text = 'Error al igualar a cero las puntuaciones';
+    end ;
+
+    start transaction ;
+        update puntuaciones 
+        join equipoJugador on equipoJugador.jugadorId = puntuaciones.jugadorId
+        join equipos on equipos.id = equipoJugador.equipoId
+        set puntuaciones.puntos = 0, puntuaciones.goles = 0, puntuaciones.asistencias = 0
+        where equipos.ligaid=id_liga;
+    commit;
+end //
+delimiter ;
+
+call anular_puntuaciones(1);
