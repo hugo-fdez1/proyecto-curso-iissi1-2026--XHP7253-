@@ -75,16 +75,12 @@ order by jugadores.posicion, jugadores.valor asc
 
 
 --R.F.16--
-select usuarios.nombre, equipos.id, COUNT(jugadores.id) as contador
-from jugadores
-join equipoJugador on jugadores.id = equipoJugador.jugadorId
-join equipos on equipoJugador.equipoId = equipos.id
-join participantes on equipos.participanteId = participantes.id
-join usuarios on participantes.usuarioId = usuarios.id
-join ligas on equipos.ligaId = ligas.id
-where ligas.id = 1 and (jugadores.estadoFisico = 'SANCIONADO' or jugadores.estadoFisico = 'LESIONADO')
-group by usuarios.id, usuarios.nombre, equipos.id
-having contador >= 1;
+select usuarios.nombre,equipos.id,calcular_bajas_equipo(equipos.id) as bajas
+from usuarios
+join participantes on participantes.usuarioId = usuarios.id
+join equipos on equipos.participanteId=participantes.id
+join ligas on ligas.id = equipos.ligaId
+where ligas.id = 1 and calcular_bajas_equipo(equipos.id) >1;
 
 
 --R.F.17--
