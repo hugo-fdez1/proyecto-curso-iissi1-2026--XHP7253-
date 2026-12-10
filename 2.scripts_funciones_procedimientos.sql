@@ -13,6 +13,29 @@ begin
 end //
 delimiter ;
 
+DELIMITER //
+
+--R.F.13--
+DELIMITER //
+    
+DROP FUNCTION IF EXISTS fn_goles_totales_equipo //
+CREATE FUNCTION fn_goles_totales_equipo(p_equipoId INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE v_golesTotales INT;
+
+    SELECT IFNULL(SUM(pu.goles), 0)
+    INTO v_golesTotales
+    FROM equipoJugador ej
+    JOIN puntuaciones pu ON ej.jugadorId = pu.jugadorId
+    WHERE ej.equipoId = p_equipoId;
+
+    RETURN v_golesTotales;
+END //
+
+DELIMITER ;
+
 --R.F.14--
 DELIMITER // 
 CREATE OR REPLACE FUNCTION calcularValorPlantilla(id_equipo INT) RETURNS DECIMAL(11,2)
@@ -96,6 +119,24 @@ end //
 delimiter ;
 
 call jugador_mas_barato_por_posicion();
+
+
+--R.N.05: máximo 22 jugadores en plantilla
+    SELECT COUNT(*) INTO v_numJugadores
+    FROM equipoJugador
+    WHERE equipoId = p_equipoId;
+
+    IF v_numJugadores >= 22 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Error (R.N.05): La plantilla ya tiene el máximo de 22 jugadores.';
+    END IF;
+
+
+--R.N.01: puja entre el 50% y el 150% del valor del jugador
+    IF p_cantidad < (v_valorJugador * 0.50) OR p_cantidad > (v_valorJugador * 1.50) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Error (R.N.01): La puja debe estar entre el 50% y el 150% del valor del jugador.';
+    END IF;    
 
 --Procedimiento para añadir un jugador nuevo--
 delimiter //
