@@ -90,10 +90,10 @@ insert into jornadas(ligaId, numero, fechaInicio, fechaFin) values
 
 
 INSERT INTO transacciones (equipoId, jugadorId, cantidad, fechaHora, estado) VALUES
-    (1, 25, 5500000.00, '2026-09-01 18:15:00', 'ACEPTADA'),
+    (1, 10, 5500000.00, '2026-09-01 18:15:00', 'ACEPTADA'),
     (1, 23, 1100000.00, '2026-09-03 12:30:00', 'PENDIENTE'),
-    (2, 24, 2300000.00, '2026-09-01 19:00:00', 'ACEPTADA'),
-    (2, 25, 5200000.00, '2026-09-01 18:10:00', 'RECHAZADA'),
+    (2, 15, 2300000.00, '2026-09-01 19:00:00', 'ACEPTADA'),
+    (2, 10, 5200000.00, '2026-09-01 18:10:00', 'RECHAZADA'),
     (2, 23, 1250000.00, '2026-09-03 14:00:00', 'PENDIENTE');
 
 INSERT INTO partidos (jornadaId, equipo1Id, equipo2Id, fechaHora, estado) VALUES
