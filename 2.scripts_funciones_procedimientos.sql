@@ -116,23 +116,28 @@ delimiter ;
 
 -- call jugador_mas_barato_por_posicion();
 
+ delimiter //
+create or replace procedure realizar_puja(id_equipo int, id_jugador int, cantidad_puja decimal(11,2))
+begin
+    declare num_jugadores int;
+    declare valor_jugador decimal(11,2);
 
 -- R.N.05: máximo 22 jugadores en plantilla
-    SELECT COUNT(*) INTO v_numJugadores
-    FROM equipoJugador
-    WHERE equipoId = p_equipoId;
+    select count(*) into num_jugadores
+    from equipoJugador
+    where equipoId = id_equipo;
 
-    IF v_numJugadores >= 22 THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Error (R.N.05): La plantilla ya tiene el máximo de 22 jugadores.';
-    END IF;
+    if num_jugadores >= 22 then
+        signal sqlstate '45000'
+            set message_text = 'Error (R.N.05): La plantilla ya tiene el máximo de 22 jugadores.';
+    end if;
 
 
 -- R.N.01: puja entre el 50% y el 150% del valor del jugador
-    IF p_cantidad < (v_valorJugador * 0.50) OR p_cantidad > (v_valorJugador * 1.50) THEN
+    IF cantidad < (valorJugador * 0.50) OR cantidad > (valorJugador * 1.50) THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Error (R.N.01): La puja debe estar entre el 50% y el 150% del valor del jugador.';
-    END IF;    
+    END IF;  
 
 -- Procedimiento para añadir un jugador nuevo--
 delimiter //
