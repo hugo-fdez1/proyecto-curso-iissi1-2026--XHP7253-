@@ -146,18 +146,16 @@ CREATE TABLE partidos (
     equipo1Id INT NOT NULL,
     equipo2Id INT NOT NULL,
     fechaHora DATETIME NOT NULL,
-    estado ENUM('PENDIENTE', 'EN_JUEGO' , 'FINALIZADO' , 'SUSPENDIDO') NOT NULL,
+    estado ENUM('PENDIENTE', 'EN_JUEGO', 'FINALIZADO', 'SUSPENDIDO') NOT NULL,
     PRIMARY KEY (id),
     FOREIGN KEY (jornadaId) REFERENCES jornadas(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (equipo1Id) REFERENCES equipos(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
+        ON DELETE CASCADE,
     FOREIGN KEY (equipo2Id) REFERENCES equipos(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    check (equipo1Id<>equipo2Id)    
+        ON DELETE CASCADE,
+    CHECK (equipo1Id <> equipo2Id)
 );
 
 CREATE TABLE puntuaciones (
