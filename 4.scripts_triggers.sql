@@ -20,7 +20,7 @@ begin
 end //
 delimiter ;
 
---R.N.02. Compra según el valor del equipo--
+-- R.N.02. Compra según el valor del equipo--
 delimiter //
 create or replace trigger compraSegunValor
 before insert on equipoJugador
@@ -59,7 +59,7 @@ begin
 end //
 delimiter ;
 
---R.N.04. Jugador compartido--
+-- R.N.04. Jugador compartido--
 delimiter //
 create or replace trigger jugadorCompartido
 before insert on equipoJugador
@@ -79,7 +79,7 @@ begin
 end //
 delimiter ;
 
---R.N.05. Límite de plantilla--
+-- R.N.05. Límite de plantilla--
 delimiter //
 create or replace trigger limiteDePlantilla
 before insert on equipoJugador
