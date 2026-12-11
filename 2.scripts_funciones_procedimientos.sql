@@ -16,25 +16,21 @@ delimiter ;
 DELIMITER //
 
 -- R.F.13--
-DELIMITER //
-    
-DROP FUNCTION IF EXISTS fn_goles_totales_equipo //
-CREATE FUNCTION fn_goles_totales_equipo(p_equipoId INT)
-RETURNS INT
-READS SQL DATA
-BEGIN
-    DECLARE v_golesTotales INT;
+delimiter //
+create or replace function goles_totales_equipo(id_equipo int)
+returns int
+begin
+    declare golesTotales int;
 
-    SELECT IFNULL(SUM(pu.goles), 0)
-    INTO v_golesTotales
-    FROM equipoJugador ej
-    JOIN puntuaciones pu ON ej.jugadorId = pu.jugadorId
-    WHERE ej.equipoId = p_equipoId;
+    select ifnull(sum(pu.goles), 0)
+    into golesTotales
+    from equipoJugador ej
+    join puntuaciones pu on ej.jugadorId = pu.jugadorId
+    where ej.equipoId = id_equipo;
 
-    RETURN v_golesTotales;
-END //
-
-DELIMITER ;
+    return golesTotales;
+end //
+delimiter ;
 
 -- R.F.14--
 DELIMITER // 
