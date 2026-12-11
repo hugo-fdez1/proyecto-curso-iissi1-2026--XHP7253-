@@ -1,7 +1,7 @@
 -- FUNCIONES
 
 
---R.F.11--
+-- R.F.11--
 delimiter //
 create or replace Function calcular_transaccion_mas_cara(eId Int)
 returns decimal(11,2)
@@ -15,7 +15,7 @@ delimiter ;
 
 DELIMITER //
 
---R.F.13--
+-- R.F.13--
 DELIMITER //
     
 DROP FUNCTION IF EXISTS fn_goles_totales_equipo //
@@ -36,7 +36,7 @@ END //
 
 DELIMITER ;
 
---R.F.14--
+-- R.F.14--
 DELIMITER // 
 CREATE OR REPLACE FUNCTION calcularValorPlantilla(id_equipo INT) RETURNS DECIMAL(11,2)
 BEGIN 
@@ -49,7 +49,7 @@ BEGIN
 END //
 DELIMITER ;
 
---R.F.16--
+-- R.F.16--
 delimiter //
 create or replace Function calcular_bajas_equipo(id_equipo INT)
 returns INT
@@ -63,7 +63,7 @@ return (
 end //
 delimiter ;
 
---R.F.17--
+-- R.F.17--
 delimiter //
 create or replace Function gasto_total_transaccion_Acep_participante(id_participante INT)
 returns decimal(11,2) 
@@ -84,7 +84,7 @@ delimiter ;
 -- PROCEDIMIENTOS
 
 
---R.F.12--
+-- R.F.12--
 delimiter //
 create or replace procedure jugadores_mas_puntuacion_por_equipo(in idLiga INT)
 begin
@@ -101,9 +101,9 @@ begin
 end //
 delimiter ;
 
-call jugadores_mas_puntuacion_por_equipo(1);
+-- call jugadores_mas_puntuacion_por_equipo(1);
 
---R.F.15--
+-- R.F.15--
 delimiter //
 create or replace procedure jugador_mas_barato_por_posicion()
 begin
@@ -118,10 +118,10 @@ begin
 end //
 delimiter ;
 
-call jugador_mas_barato_por_posicion();
+-- call jugador_mas_barato_por_posicion();
 
 
---R.N.05: máximo 22 jugadores en plantilla
+-- R.N.05: máximo 22 jugadores en plantilla
     SELECT COUNT(*) INTO v_numJugadores
     FROM equipoJugador
     WHERE equipoId = p_equipoId;
@@ -132,13 +132,13 @@ call jugador_mas_barato_por_posicion();
     END IF;
 
 
---R.N.01: puja entre el 50% y el 150% del valor del jugador
+-- R.N.01: puja entre el 50% y el 150% del valor del jugador
     IF p_cantidad < (v_valorJugador * 0.50) OR p_cantidad > (v_valorJugador * 1.50) THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Error (R.N.01): La puja debe estar entre el 50% y el 150% del valor del jugador.';
     END IF;    
 
---Procedimiento para añadir un jugador nuevo--
+-- Procedimiento para añadir un jugador nuevo--
 delimiter //
 create or replace procedure anade_jugador(n VARCHAR(255), v Decimal(11,2), 
                                         p ENUM('DEL', 'MED', 'DEF', 'POR'),
@@ -150,9 +150,9 @@ begin
 end //
 delimiter ;
 
-call anade_jugador('Jugador 26', 950000, 'DEF', 'DISPONIBLE', null);
+-- call anade_jugador('Jugador 26', 950000, 'DEF', 'DISPONIBLE', null);
 
---Procedimiento para poner todas las puntuaciones asociadas a jugadores y equipos a cero en una liga--
+-- Procedimiento para poner todas las puntuaciones asociadas a jugadores y equipos a cero en una liga--
 delimiter //
 create or replace procedure anular_puntuaciones(id_liga int)
 begin 
@@ -172,4 +172,4 @@ begin
 end //
 delimiter ;
 
-call anular_puntuaciones(1);
+-- call anular_puntuaciones(1);
