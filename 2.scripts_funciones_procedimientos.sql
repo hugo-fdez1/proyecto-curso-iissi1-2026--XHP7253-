@@ -1,6 +1,5 @@
 -- FUNCIONES
 
-
 -- R.F.11--
 delimiter //
 create or replace Function calcular_transaccion_mas_cara(eId Int)
@@ -12,8 +11,6 @@ begin
     return valor_máximo;
 end //
 delimiter ;
-
-DELIMITER //
 
 -- R.F.13--
 delimiter //
@@ -76,70 +73,122 @@ end //
 delimiter ;
 
 
-
 -- PROCEDIMIENTOS
-
-
--- R.F.12--
-delimiter //
-create or replace procedure jugadores_mas_puntuacion_por_equipo(in idLiga INT)
-begin
-    select u.nombre, j.nombre, SUM(p.puntos) as ptosTotales
-    from jugadores j
-    join puntuaciones p on j.id = p.jugadorId
-    join equipoJugador ej on j.id = ej.jugadorId
-    join equipos e on ej.equipoId = e.id
-    join participantes pa on e.participanteId = pa.id
-    join usuarios u on pa.usuarioId = u.id
-    where e.ligaId = idLiga
-    group by e.id, u.nombre, j.id, j.nombre
-    order by e.id asc, ptosTotales desc;
-end //
-delimiter ;
 
 -- call jugadores_mas_puntuacion_por_equipo(1);
 
--- R.F.15--
+-- Procedimiento que añada a un participante a una liga al usar el código
 delimiter //
-create or replace procedure jugador_mas_barato_por_posicion()
-begin
-    select jugadores.nombre, jugadores.valor, jugadores.posicion, AVG(puntuaciones.puntos) as mediaPuntos
-    from jugadores
-    left join puntuaciones on jugadores.id = puntuaciones.jugadorId
-    where jugadores.estadoFisico = 'DISPONIBLE' 
-        and jugadores.valor < 1500000
-        and jugadores.id not in (select jugadorId from equipoJugador)
-    group by jugadores.id, jugadores.nombre, jugadores.valor, jugadores.posicion
-    order by jugadores.posicion, jugadores.valor asc;
-end //
+CREATE OR REPLACE PROCEDURE unirse_liga(pId INT,cod VARCHAR(255))
+BEGIN
+	DECLARE lId INT;
+	DECLARE exit handler FOR SQLEXCEPTION
+	begin
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	
+	START TRANSACTION;
+		if(CHAR_LENGTH(cod)<>8) then
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT=
+			'El código debe ser de 8 caracteres alfanuméricos.';
+		END if;
+	
+		SET lId=(SELECT l.id FROM ligas l
+		WHERE l.codigo=cod);
+		
+		if(lId IS NULL) then
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT=
+			'La liga no existe.';
+		END if;
+		
+		INSERT INTO participanteliga(participanteId,ligaId)
+		VALUES(pId,lId);
+		
+		INSERT INTO equipos(participanteId,ligaId)
+		VALUES(pId,lId);
+	COMMIT;
+END //
 delimiter ;
 
--- call jugador_mas_barato_por_posicion();
+-- CALL unirse_liga(1,'12345678')
 
- delimiter //
-create or replace procedure realizar_puja(id_equipo int, id_jugador int, cantidad_puja decimal(11,2))
-begin
-    declare num_jugadores int;
-    declare valor_jugador decimal(11,2);
+-- Procedimiento que acepte una puja y actualice los presupuestos, las plantillas, y rechache el resto de pujas --
+delimiter //
+CREATE OR REPLACE PROCEDURE aceptar_puja(idT INT)
+BEGIN
+	DECLARE eId INT;
+	DECLARE jId INT;
+	DECLARE cantidadT DECIMAL(11,2);
+	DECLARE estadoT VARCHAR(255);
+	DECLARE pId INT;
+	DECLARE lId INT;
+	DECLARE presupuestoC DECIMAL(11,2);
+	
+	DECLARE exit handler FOR SQLEXCEPTION
+	begin
+		ROLLBACK;
+		RESIGNAL;
+	END;
+	
+	START TRANSACTION;
+	   SELECT t.equipoId, t.jugadorId, t.cantidad, t.estado, e.participanteId, e.ligaId, p.presupuesto
+	      INTO eId, jId, cantidadT, estadoT, pId, lId, presupuestoC
+	   	FROM transacciones t
+	      JOIN equipos e ON t.equipoId = e.id
+	      JOIN participantes p ON e.participanteId = p.id
+	      WHERE t.id = idT;
+	      
+	   if(eId IS null) then
+	   	SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT=
+	   	'No existe la transacción';
+		END if;
+		
+		if(estadoT<>'PENDIENTE') then
+	   	SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT=
+	   	'No se puede aceptar una transacción que no esté pendiente';
+		END if;
+		
+		if(presupuestoC<cantidadT) then
+	   	SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT=
+	   	'El presupuesto es menor que la cantidad que se intenta pagar';
+		END if;
+		
+		UPDATE transacciones 
+		SET transacciones.estado='ACEPTADA'
+		WHERE transacciones.id=idT;
+		
+		UPDATE transacciones 
+        JOIN equipos ON equipos.id=transacciones.equipoId
+        SET transacciones.estado = 'RECHAZADA'
+        WHERE transacciones.jugadorId = jId AND equipos.ligaId = lId
+   		AND transacciones.estado = 'PENDIENTE'AND transacciones.id <> idT;
+   		
+   	UPDATE participantes
+        SET presupuesto = presupuesto - cantidadT
+        WHERE id = pId;
+      
+      INSERT INTO equipoJugador (equipoId, jugadorId)
+        VALUES (eId, jId);
+		
+	COMMIT;
+END //
+delimiter ;
 
--- R.N.05: máximo 22 jugadores en plantilla
-    select count(*) into num_jugadores
-    from equipoJugador
-    where equipoId = id_equipo;
+-- Procedimiento que realice una puja dado el equipo involucrado, el jugador que se quiere fichar, y el dinero de la puja --
+DELIMITER //
+CREATE OR REPLACE PROCEDURE realizar_puja(
+    id_equipo INT, 
+    id_jugador INT, 
+    cantidad_puja DECIMAL(11,2)
+)
+BEGIN
+    INSERT INTO transacciones (equipoId, jugadorId, cantidad, fechaHora, estado)
+    VALUES (id_equipo, id_jugador, cantidad_puja, NOW(), 'PENDIENTE');
+END //
+DELIMITER ;  
 
-    if num_jugadores >= 22 then
-        signal sqlstate '45000'
-            set message_text = 'Error (R.N.05): La plantilla ya tiene el máximo de 22 jugadores.';
-    end if;
-
-
--- R.N.01: puja entre el 50% y el 150% del valor del jugador
-    IF cantidad < (valorJugador * 0.50) OR cantidad > (valorJugador * 1.50) THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Error (R.N.01): La puja debe estar entre el 50% y el 150% del valor del jugador.';
-    END IF;  
-
--- Procedimiento para añadir un jugador nuevo--
+-- Procedimiento para añadir un jugador nuevo  --
 delimiter //
 create or replace procedure anade_jugador(n VARCHAR(255), v Decimal(11,2), 
                                         p ENUM('DEL', 'MED', 'DEF', 'POR'),
@@ -153,14 +202,14 @@ delimiter ;
 
 -- call anade_jugador('Jugador 26', 950000, 'DEF', 'DISPONIBLE', null);
 
--- Procedimiento para poner todas las puntuaciones asociadas a jugadores y equipos a cero en una liga--
+-- Procedimiento para poner todas las puntuaciones asociadas a jugadores y equipos a cero en una liga  --
 delimiter //
 create or replace procedure anular_puntuaciones(id_liga int)
 begin 
     declare exit handler for sqlexception
     begin
-        rollback;
-        signal sqlstate '45000' set message_text = 'Error al igualar a cero las puntuaciones';
+        ROLLBACK;
+        RESIGNAL;
     end ;
 
     start transaction ;
