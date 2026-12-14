@@ -175,3 +175,4 @@ CREATE TABLE puntuaciones (
     UNIQUE (partidoId, jugadorId),
     check (goles>=0 and asistencias>=0)    
 );
+
