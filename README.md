@@ -474,8 +474,6 @@ Para borrar de manera definitiva partidos que hayan sido añadidos por error o q
 - Un administrador elimina un partido y el sistema borra ese partido y sus datos y muestra un mensaje de "operación exitosa".
 - Se debe aplicar la R.N.07.
 
-#### Tenemos que hacer consultas complejas (que involucren dos o más tablas) y en ellas que aparezcan como minimo una vez las funciones de agregacion (count,sum,avg,max,min) y order by, group by, where, having, e imagino que con eso basta. 
-
 **R.F.09. Consulta de la media de los puntos de un equipo por jornada**<br>
 Como usuario,<br>
 Quiero poder consultar la media de puntos que han hecho los jugadores de cada equipo por jornada,<br>
