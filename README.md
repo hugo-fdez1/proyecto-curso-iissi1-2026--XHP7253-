@@ -162,7 +162,7 @@ Para controlar la información de la liga y quién participa.<br>
   
 **Prueba de aceptación**
 - Se pide al sistema que edite alguno de los ajustes de la liga, el sistema guarda el cambio y muestra un mensaje de "operación exitosa".
-- Se pide al sistema que expulse a algún miembro de la liga, se borra a ese usuario del sistema y se muestra un mensaje de "operación exitosa".
+- Se pide al sistema que expulse a algún miembro de la liga, se borra a ese equipo del sistema y se muestra un mensaje de "operación exitosa".
 - Se pide al sistema editar el código de unión a la liga y el sistema lo impide y muestra un mensaje de error.
 
 **R.F.02.04. Borrado de la liga**  <br>
@@ -176,13 +176,14 @@ Para eliminar ligas en las que ya no se vaya a competir.<br>
 
 **R.F.02.05. Unión a una liga**  <br>
 Como administrador / participante,<br>
-Quiero que cada liga tenga asociado un código de 6 caracteres que permita unirse a dicha liga,<br>
+Quiero que cada liga tenga asociado un código de 8 caracteres que permita unirse a dicha liga,<br>
 Para que un usuario pueda unirse a una liga ya empezada.<br>
   
 **Prueba de aceptación**
 - Un participante introduce un código asociado a una liga en la pantalla de inicio, se añade ese usuario a dicha liga y se muestra un mensaje de bienvenida a la liga. 
 - Un participante introduce un código no asociado a una liga y el sistema muestra un mensaje de "liga no encontrada".
 - Un participante introduce un código que no sea de 8 caracteres alfanuméricos y el sistema muestra un mensaje de "formato incorrecto".
+- Se debe cumplir la R.N.03.
 
 #### R.F.03.01. Creación de equipo
 Como participante,<br>
@@ -401,7 +402,7 @@ Para mejorar mi oferta en base a mi estrategia.
 - Se modifica el importe de una puja pendiente con un valor válido mientras el mercado está abierto y el sistema guarda el cambio.
 - Se intenta modificar una transacción ya resuelta y el sistema muestra un mensaje de error.
 - Se intenta modificar una transacción para que la cantidad sea negativa y el sistema muestra un mensaje de error.
-- Se debe aplicar la R.N.03.
+- Se debe aplicar la R.N.01.
 - Se debe aplicar la R.N.02.
 - Se debe aplicar la R.N.05. 
 
@@ -418,12 +419,12 @@ Para retirar mi oferta si ya no me interesa el jugador.
 
 **R.F.07.05. Resolución de transacciones**  
 Como administrador,  
-Quiero poder cerrar el mercado y resolver las transacciones pendientes,  
+Quiero que el mercado se cierre o cerrarlo yo y resolver las transacciones pendientes,  
 Para que los jugadores se adjudiquen de forma justa y se actualicen las plantillas y presupuestos.
  
 **Prueba de aceptación**
  
-- Se cierra el mercado cada 24 horas y cada jugador se adjudica a la puja de mayor importe, se descuenta el importe del presupuesto del ganador y el jugador se añade a su plantilla.
+- Se cierra el mercado cada 24 horas o la cierra el administrador y cada jugador se adjudica a la puja de mayor importe, se descuenta el importe del presupuesto del ganador y el jugador se añade a su plantilla.
 - Hay un empate entre dos pujas y el sistema adjudica el jugador a la puja registrada primero.
 - Un jugador sin pujas no se adjudica y sigue disponible en el mercado.
 - Se debe aplicar la R.N.01.
@@ -493,7 +494,7 @@ Para saber qué jugadores son buenos atacantes.
 **Prueba de aceptación**
  
 - Un usuario intentará consultar esta información y el sistema le mostrará los jugadores correspondientes.
-- Un usuario intenta consultar estos jugadores sin haberse jugado ninguna jornada y el sistema mostrará un sistema de error.
+- Un usuario intenta consultar estos jugadores sin haberse jugado ninguna jornada y el sistema mostrará un mensaje de error.
 
 **R.F.11. Consulta de la transacción más cara por equipo**<br>
 Como usuario,<br>
