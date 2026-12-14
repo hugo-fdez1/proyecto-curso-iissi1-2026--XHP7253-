@@ -56,31 +56,28 @@ insert into jugadores(nombre, valor, posicion, estadoFisico, foto) values
 
 
 insert into equipoJugador(equipoId, jugadorId) values
-    -- Equipo 1
-    (1, 1),
-    (1, 2),
-    (1, 3),
-    (1, 4),
-    (1, 5),
-    (1, 6),
-    (1, 7),
-    (1, 8),
-    (1, 9),
     (1, 10),
     (1, 11),
-
-    -- Equipo 2
-    (2, 12),
-    (2, 13),
-    (2, 14),
-    (2, 15),
-    (2, 16),
-    (2, 17),
-    (2, 18),
-    (2, 19),
-    (2, 20),
+    (1, 8),
+    (1, 5),
+    (1, 9),
+    (1, 3),
+    (1, 7),
+    (1, 6),
+    (1, 1),
+    (1, 4),
+    (1, 2),
     (2, 21),
-    (2, 22);
+    (2, 13),
+    (2, 17),
+    (2, 19),
+    (2, 22),
+    (2, 12),
+    (2, 14),
+    (2, 20),
+    (2, 15),
+    (2, 18),
+    (2, 16);
 
 insert into jornadas(ligaId, numero, fechaInicio, fechaFin) values
     (1, 1, '2026-09-04', '2026-09-08'),
