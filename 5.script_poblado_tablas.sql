@@ -35,7 +35,7 @@ insert into jugadores(nombre, valor, posicion, estadoFisico, foto) values
     ('Jugador 7', 1400000, 'MED', 'LESIONADO', null),
     ('Jugador 8', 3200000, 'MED', 'DISPONIBLE', null),
     ('Jugador 9', 1800000, 'MED', 'SANCIONADO', null),
-    ('Jugador 10', 12000000, 'DEL', 'DISPONIBLE', null),
+    ('Jugador 10', 10000000, 'DEL', 'DISPONIBLE', null),
     ('Jugador 11', 4500000, 'DEL', 'DISPONIBLE', null),
     ('Jugador 12', 3500000, 'POR', 'DISPONIBLE', null),
     ('Jugador 13', 4200000, 'DEF', 'DISPONIBLE', null),
