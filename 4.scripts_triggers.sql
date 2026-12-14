@@ -14,8 +14,7 @@ begin
 
     if(ct <= (v*0.5) or ct >= (v*1.5)) then
         signal sqlstate '45001' set message_text=
-        'No se puede completar la compra de un jugador por un precio menor al 
-        50% del valor del jugador ni se puede vender por un precio mayor al 150%.';
+        'La cantidad no puede ser menor al 50% ni mayor al 150% del valor del jugador..';
     end if;
 end //
 delimiter ;
@@ -66,7 +65,7 @@ before insert on equipoJugador
 for each row
 begin
     declare n INT;
-    set n = (Select Count(equipoJugador.id)
+    set n = (Select COUNT(*)
             from equipoJugador
             join equipos on equipoJugador.equipoId=equipos.id
             where equipoJugador.jugadorId=new.jugadorId and (
