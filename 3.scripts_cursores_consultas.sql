@@ -1,6 +1,6 @@
 -- R.F.09 --
 select usuarios.nombre, jornadas.numero,IFNULL(AVG(puntuaciones.puntos),0) from usuarios
-left join participantes on participantes.usuarioId=usuarios.id
+join participantes on participantes.usuarioId=usuarios.id
 left join equipos on equipos.participanteId=participantes.id
 left join equipoJugador on equipoJugador.equipoId=equipos.id
 left join jugadores on jugadores.id=equipoJugador.jugadorId
@@ -39,25 +39,20 @@ where equipos.ligaId = 1
 group by equipos.id, usuarios.nombre, jugadores.id, jugadores.nombre
 order by equipos.id Asc, puntosTotales Desc;
 
-
 -- R.F.13 --
-select usuarios.nombre, SUM(puntuaciones.goles) as golesTotales
-from jugadores
-join puntuaciones on jugadores.id = puntuaciones.jugadorId
-join equipoJugador on jugadores.id = equipoJugador.jugadorId
-join equipos on equipoJugador.equipoId = equipos.id
-join participantes on equipos.participanteId = participantes.id
-join usuarios on participantes.usuarioId = usuarios.id
-where equipos.ligaId = 1
-group by equipos.id, usuarios.nombre
-order by golesTotales Desc;
+SELECT u.nombre, goles_totales_equipo(e.id) AS golesTotales
+FROM equipos e
+JOIN participantes p ON e.participanteId = p.id
+JOIN usuarios u ON p.usuarioId = u.id
+WHERE e.ligaId = 1
+ORDER BY golesTotales DESC;
 
 -- R.F.14 --
 SELECT u.nombre, calcularValorPlantilla(e.id) AS valorTotal
 FROM equipos e
 JOIN participantes p ON e.participanteId = p.id
 JOIN usuarios u ON p.usuarioId = u.id
-WHERE e.ligaId = 1
+WHERE e.ligaId = 1 and calcularValorPlantilla(e.id)>1000000
 ORDER BY valorTotal DESC;
 
 
@@ -82,12 +77,15 @@ where ligas.id = 1 and calcular_bajas_equipo(equipos.id) >1;
 
 
 -- R.F.17 --
-select usuarios.nombre, gasto_total_transaccion_Acep_participante(participantes.id) as gastoTotal
+select usuarios.nombre, gasto_total_transaccion_Acep_participante(participantes.id) as gastoTotal, count(transacciones.id) as totalTransacciones
 from usuarios
 join participantes on usuarios.id = participantes.usuarioId
 join equipos on participantes.id = equipos.participanteId
+join transacciones on transacciones.equipoId=equipos.id
 where equipos.ligaId = 1 and 
-gasto_total_transaccion_Acep_participante(participantes.id) > 2000000
+gasto_total_transaccion_Acep_participante(participantes.id) > 5000000
+and transacciones.estado='ACEPTADA'
+group by usuarios.id
 order by gastoTotal Desc;
 
 
@@ -99,4 +97,4 @@ join partidos on puntuaciones.partidoId = partidos.id
 where partidos.estado = 'FINALIZADO'
 group by jugadores.id, jugadores.nombre, jugadores.posicion
 having totalAsistencias >= 3
-order by totalAsistencias Desc; 
+order by totalAsistencias Desc;
