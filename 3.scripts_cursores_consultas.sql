@@ -1,4 +1,4 @@
--- R.F.09 media de los puntos de un equipo por jornada --
+-- R.F.09 Media de los puntos de un equipo por jornada --
 select usuarios.nombre, jornadas.numero,IFNULL(AVG(puntuaciones.puntos),0) from usuarios
 join participantes on participantes.usuarioId=usuarios.id
 left join equipos on equipos.participanteId=participantes.id
