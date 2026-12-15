@@ -14,10 +14,18 @@ begin
 
     if(ct <= (v*0.5) or ct >= (v*1.5)) then
         signal sqlstate '45001' set message_text=
-        'La cantidad no puede ser menor al 50% ni mayor al 150% del valor del jugador..';
+        'La cantidad no puede ser menor al 50% ni mayor al 150% del valor del jugador.';
     end if;
 end //
 delimiter ;
+
+/*
+INSERT INTO transacciones (equipoId, jugadorId, cantidad, fechaHora, estado)
+VALUES (1, 23, 500000.00, NOW(), 'PENDIENTE');
+
+INSERT INTO transacciones (equipoId, jugadorId, cantidad, fechaHora, estado)
+VALUES (1, 23, 1500000.00, NOW(), 'PENDIENTE');
+*/
 
 -- R.N.02. Compra según el valor del equipo--
 delimiter //
@@ -41,6 +49,14 @@ begin
 end //
 delimiter ;
 
+/*
+INSERT INTO jugadores (id, nombre, valor, posicion, estadoFisico, foto)
+VALUES (100, 'Jugador Estrella Prueba', 20000000.00, 'DEL', 'DISPONIBLE', NULL);
+
+INSERT INTO equipoJugador (equipoId, jugadorId)
+VALUES (1, 100);
+*/
+
 -- R.N.03. Límite de ligas
 delimiter //
 create or replace trigger limiteLigas
@@ -57,6 +73,25 @@ begin
     end if;
 end //
 delimiter ;
+
+/*
+INSERT INTO ligas (id, participanteId, nombre, codigo) VALUES
+    (101, 1, 'Liga Prueba 2', 'PRUEBA02'),
+    (102, 1, 'Liga Prueba 3', 'PRUEBA03'),
+    (103, 1, 'Liga Prueba 4', 'PRUEBA04'),
+    (104, 1, 'Liga Prueba 5', 'PRUEBA05'),
+    (105, 1, 'Liga Prueba 6', 'PRUEBA06');
+
+INSERT INTO participanteLiga (participanteId, ligaId) VALUES
+    (1, 101),
+    (1, 102),
+    (1, 103),
+    (1, 104);
+
+INSERT INTO participanteLiga (participanteId, ligaId)
+VALUES (1, 105);
+
+*/
 
 -- R.N.04. Jugador compartido--
 delimiter //
@@ -78,6 +113,13 @@ begin
 end //
 delimiter ;
 
+/*
+-- Falla con 45004
+INSERT INTO equipoJugador (equipoId, jugadorId)
+VALUES (2, 1);
+*/
+
+
 -- R.N.05. Límite de plantilla--
 delimiter //
 create or replace trigger limiteDePlantilla
@@ -95,6 +137,30 @@ begin
     end if;
 end //
 delimiter ;
+
+/*
+INSERT INTO jugadores (id, nombre, valor, posicion, estadoFisico, foto) VALUES
+    (101, 'Relleno 1', 1000000.00, 'DEF', 'DISPONIBLE', NULL),
+    (102, 'Relleno 2', 1000000.00, 'DEF', 'DISPONIBLE', NULL),
+    (103, 'Relleno 3', 1000000.00, 'DEF', 'DISPONIBLE', NULL),
+    (104, 'Relleno 4', 1000000.00, 'MED', 'DISPONIBLE', NULL),
+    (105, 'Relleno 5', 1000000.00, 'MED', 'DISPONIBLE', NULL),
+    (106, 'Relleno 6', 1000000.00, 'MED', 'DISPONIBLE', NULL),
+    (107, 'Relleno 7', 1000000.00, 'DEL', 'DISPONIBLE', NULL),
+    (108, 'Relleno 8', 1000000.00, 'DEL', 'DISPONIBLE', NULL),
+    (109, 'Relleno 9', 1000000.00, 'POR', 'DISPONIBLE', NULL),
+    (110, 'Relleno 10', 1000000.00, 'DEF', 'DISPONIBLE', NULL),
+    (111, 'Relleno 11', 1000000.00, 'MED', 'DISPONIBLE', NULL),
+    (112, 'Relleno 12', 1000000.00, 'DEL', 'DISPONIBLE', NULL);
+
+INSERT INTO equipoJugador (equipoId, jugadorId) VALUES
+    (1, 101), (1, 102), (1, 103), (1, 104),
+    (1, 105), (1, 106), (1, 107), (1, 108),
+    (1, 109), (1, 110), (1, 111);
+
+INSERT INTO equipoJugador (equipoId, jugadorId)
+VALUES (1, 112);
+*/
 
 -- R.N.06. Un partido por jornada
 delimiter //
@@ -119,6 +185,11 @@ begin
 end //
 delimiter ;
 
+/*
+INSERT INTO partidos (jornadaId, equipo1Id, equipo2Id, fechaHora, estado)
+VALUES (3, 2, 1, '2026-09-21 20:00:00', 'PENDIENTE');
+*/
+
 -- R.N.07. Modificación de partido finalizado
 delimiter //
 create or replace trigger modPartidoFin
@@ -136,3 +207,15 @@ begin
     end if;
 end //
 delimiter ;
+/*
+UPDATE partidos
+SET estado = 'EN_JUEGO'
+WHERE id = 1;
+*/
+
+/*
+DELETE FROM equipoJugador WHERE jugadorId >= 100;
+DELETE FROM participanteLiga WHERE ligaId >= 100;
+DELETE FROM ligas WHERE id >= 100;
+DELETE FROM jugadores WHERE id >= 100;
+*/
